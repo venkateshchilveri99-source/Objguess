@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DRAW & GUESS</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<div id="loader"><h1 data-letters>DRAW & GUESS</h1><i></i></div>
+<nav><button class="logo" data-go="home">DRAW & GUESS</button>
+<div><button data-scroll="how">How to play</button><button data-go="board">Leaderboard</button><button data-go="create">Create room</button><button data-go="join">Join room</button></div></nav>
+<main>
+<section id="home" class="page on">
+ <div class="hero">
+  <div><h1 class="giant"><span>DRAW.</span><span>GUESS.</span><span>REPEAT.</span></h1>
+  <p>One draws. Everyone guesses. Nobody stays quiet.</p>
+  <button class="btn" data-go="create">Create room <b>→</b></button> <button class="btn alt" data-go="join">Join room <b>→</b></button></div>
+  <svg class="demo" viewBox="0 0 320 260" aria-label="A house being drawn on a whiteboard">
+   <rect x="4" y="4" width="312" height="252" rx="18"/>
+   <path pathLength="1" d="M80 200V120L160 60l80 60v80H80M140 200v-50h40v50"/>
+   <path pathLength="1" d="M30 40q20-20 40 0t40 0M250 220q20 15 45-10"/>
+   <text x="245" y="70">✏️</text></svg>
+ </div>
+ <ul class="facts"><li><b>10</b>players at most</li><li><b>Live</b>drawing</li><li><b>Random</b>words</li><li><b>60</b>second rounds</li></ul>
+ <div id="how"><h2>How to play</h2><div class="steps">
+  <article><b>01</b>Create a room.</article><article><b>02</b>Draw the word.</article><article><b>03</b>Guess before time runs out.</article></div></div>
+ <footer>DRAW & GUESS <button data-go="home">Home</button><button data-go="create">Create</button><button data-go="join">Join</button></footer>
+</section>
+
+<section id="create" class="page narrow"><h2>Create a room</h2>
+ <input class="name" maxlength="16" placeholder="Your name" aria-label="Your name">
+ <div class="avatars"></div>
+ <div class="settings"></div>
+ <button class="btn" id="createBtn">Create room <b>→</b></button></section>
+
+<section id="join" class="page narrow"><h2>Join a room</h2>
+ <input class="name" maxlength="16" placeholder="Your name" aria-label="Your name">
+ <div class="avatars"></div>
+ <input id="codeIn" maxlength="5" placeholder="Room code" aria-label="Room code">
+ <button class="btn" id="joinBtn">Join game <b>→</b></button></section>
+
+<section id="board" class="page narrow"><h2>Leaderboard</h2><p>Highest winning scores.</p><ol id="hall" class="ranks"></ol></section>
+
+<section id="lobby" class="page"><p>Room code</p><h2 id="code" class="giant"></h2>
+ <button class="btn alt" id="copyCode">Copy code</button> <button class="btn alt" id="copyLink">Copy invitation</button>
+ <h3 id="count"></h3><div id="slots"></div>
+ <div class="settings" id="lobbySet"></div>
+ <button class="btn host" data-act="start">Start game <b>→</b></button>
+ <p class="guest">Waiting for the host to start the game...</p>
+ <button class="link" data-leave>Exit room</button></section>
+
+<section id="game" class="page">
+ <header><span id="round"></span><span id="drawer"></span>
+  <div class="ring"><svg viewBox="0 0 44 44"><circle r="19" cx="22" cy="22"/><circle id="arc" r="19" cx="22" cy="22" pathLength="100"/></svg><b id="time"></b></div>
+  <span id="num"></span><button class="link" data-leave>Exit</button></header>
+ <div id="secret"><h2></h2><p>Draw this word without writing letters.</p>
+  <div id="pre"><button class="btn alt" data-act="shuffle">Shuffle</button> <button class="btn" data-act="draw">Start drawing</button></div></div>
+ <div class="play">
+  <div id="tools">
+   <button data-tool="pen" class="sel">✏️</button><button data-tool="eraser">🧽</button>
+   <div id="colors"></div><div id="sizes"><button data-size="4">S</button><button data-size="10" class="sel">M</button><button data-size="24">L</button></div>
+   <button data-edit="undo" aria-label="Undo">↶</button><button data-edit="redo" aria-label="Redo">↷</button><button data-edit="clear">Clear</button></div>
+  <div class="mid"><canvas width="800" height="600"></canvas>
+   <p id="typing"></p>
+   <div id="guessBar"><input id="guess" maxlength="40" placeholder="What do you think it is?"><button class="btn" id="send">Send</button></div></div>
+  <details id="side" open><summary>Players and chat</summary><ol class="ranks live"></ol><ul id="chat"></ul></details>
+ </div></section>
+
+<section id="results" class="page narrow"><p>The word was</p><h2 class="giant" id="answer"></h2><p id="artist"></p><ol class="ranks res"></ol>
+ <label class="host">Next difficulty <select id="nextDiff"></select></label>
+ <button class="btn host" data-act="next">Next round <b>→</b></button></section>
+
+<section id="over" class="page narrow"><h2>THE GAME IS OVER!</h2><div class="trophy">🏆</div><h2 class="giant" id="winner"></h2><ol class="ranks podium"></ol>
+ <button class="btn host" data-act="lobby">Play again <b>→</b></button><p class="guest">The host can start another game.</p>
+ <button class="btn alt" data-leave>Back to home</button></section>
+</main>
+<div id="toast" role="status"></div><div id="dot"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="script.js"></script>
+</body></html>
