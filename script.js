@@ -5,15 +5,17 @@
    ========================================== */
 
 // 1. FIREBASE CONFIGURATION
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  databaseURL: "YOUR_DATABASE_URL",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.firebasestorage.app",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
-};
+  apiKey: "AIzaSyBHxSy9c6w6CTFOUizSVJNYbHdQN1tAu_0",
+  authDomain: "draw-and-guess-a0378.firebaseapp.com",
+  databaseURL: "https://draw-and-guess-a0378-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "draw-and-guess-a0378",
+  storageBucket: "draw-and-guess-a0378.firebasestorage.app",
+  messagingSenderId: "562934714401",
+  appId: "1:562934714401:web:93af1380864611bea89360",
+  measurementId: "G-CFCYZN4Z1K"
+}; where should i paste
 
 firebase.initializeApp(firebaseConfig);
 
