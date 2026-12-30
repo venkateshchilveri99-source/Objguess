@@ -194,7 +194,15 @@ function isDrawer() {
 
 // 9. ROOM CREATION AND JOINING
 async function enter(requestedCode, button) {
-  if (!uid) return toast("Connecting to Firebase...");
+  if (!uid) {
+  try {
+    const result = await auth.signInAnonymously();
+    uid = result.user.uid;
+  } catch (error) {
+    console.error(error);
+    return toast("Firebase login failed: " + error.message);
+  }
+}
 
   const name = $("#" + page + " .name").value.trim();
 
