@@ -15,7 +15,7 @@ const firebaseConfig = {
   messagingSenderId: "562934714401",
   appId: "1:562934714401:web:93af1380864611bea89360",
   measurementId: "G-CFCYZN4Z1K"
-}; where should i paste
+}; 
 
 firebase.initializeApp(firebaseConfig);
 
