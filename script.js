@@ -21,7 +21,18 @@ firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
 const db = firebase.database();
-
+// Firebase Anonymous Authentication
+auth.onAuthStateChanged(user => {
+    if (user) {
+        uid = user.uid;
+        console.log("Firebase connected:", uid);
+    } else {
+        auth.signInAnonymously().catch(error => {
+            console.error("Firebase login error:", error);
+            toast("Authentication failed: " + error.message);
+        });
+    }
+});
 // 2. HELPERS
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
